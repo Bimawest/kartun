@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Kami</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2d5a27; /* Hijau sesuai baju di foto */
+            --secondary: #d4af37; /* Emas */
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --bg-soft: #f9fbf9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-soft);
+            overflow-x: hidden;
+        }
+
+        /* --- Section Styling --- */
+        section {
+            padding: 80px 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        /* --- 1. Cover --- */
+        #cover {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* Background fallback */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: transform 1s ease-in-out;
+        }
+
+        #cover.opened {
+            transform: translateY(-100%);
+        }
+
+        .cover-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid var(--secondary);
+            object-fit: cover;
+            margin-bottom: 20px;
+            background-color: white;
+        }
+
+        /* --- 2. Quote & Ar-Rum --- */
+        .quote-section {
+            background: white;
+        }
+
+        .arabic {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* --- 3. Groom & Bride --- */
+        .couple-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .couple-card {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+
+        .couple-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+
+        /* --- 4. Event Info & Story --- */
+        #event {
+            background: #eef2ee;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .event-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* --- 5. Gift & RSVP --- */
+        .gift-box {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px dashed var(--primary);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 40px;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="cover">
+        <img src="43743.jpg" alt="Mempelai" class="cover-img">
+        <h3>The Wedding Of</h3>
+        <h1 style="font-family: 'Dancing Script'; font-size: 4rem; margin: 10px 0;">[Nama Pria] & [Nama Wanita]</h1>
+        <p>Kepada Bapak/Ibu/Saudara/i:</p>
+        <p style="font-weight: 600; margin-bottom: 20px;">[Nama Tamu]</p>
+        <button class="btn" onclick="openInvitation()">
+            <i class="fas fa-envelope-open-text"></i> Buka Undangan
+        </button>
+    </div>
+
+    <main id="main-content">
+        
+        <section id="quote" class="quote-section">
+            <p class="arabic">وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً ۗاِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ</p>
+            <p style="font-style: italic; max-width: 800px; margin: 0 auto;">
+                "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+            </p>
+            <p><strong>(QS. Ar-Rum: 21)</strong></p>
+        </section>
+
+        <section id="bride-groom">
+            <h2>Mempelai</h2>
+            <div class="couple-container">
+                <div class="couple-card">
+                    <h3>[Nama Lengkap Pria]</h3>
+                    <p>Putra dari Bapak [Nama Ayah] & Ibu [Nama Ibu]</p>
+                    <a href="#" style="color: var(--primary);"><i class="fab fa-instagram"></i> @pria_ig</a>
+                </div>
+                <div style="font-family: 'Dancing Script'; font-size: 3rem; align-self: center;">&</div>
+                <div class="couple-card">
+                    <h3>[Nama Lengkap Wanita]</h3>
+                    <p>Putri dari Bapak [Nama Ayah] & Ibu [Nama Ibu]</p>
+                    <a href="#" style="color: var(--primary);"><i class="fab fa-instagram"></i> @wanita_ig</a>
+                </div>
+            </div>
+
+            <hr style="width: 50%; margin: 50px auto; border: 0.5px solid #ddd;">
+
+            <h3>Kisah Pertemuan</h3>
+            <p style="max-width: 700px; margin: 20px auto; line-height: 1.8;">
+                [Tuliskan cerita singkat pertemuan kalian di sini. Contoh: Berawal dari bangku kuliah tahun 2020, kami diperkenalkan oleh teman hingga akhirnya memutuskan untuk melangkah ke pelaminan.]
+            </p>
+        </section>
+
+        <section id="event">
+            <h2>Waktu & Tempat</h2>
+            <div class="event-grid">
+                <div class="event-box">
+                    <i class="fas fa-ring fa-2x" style="color: var(--secondary);"></i>
+                    <h3>Akad Nikah</h3>
+                    <p>Sabtu, 20 Mei 2026</p>
+                    <p>08.00 - 10.00 WIB</p>
+                    <p>Lokasi: Masjid Raya [Nama Kota]</p>
+                </div>
+                <div class="event-box">
+                    <i class="fas fa-utensils fa-2x" style="color: var(--secondary);"></i>
+                    <h3>Resepsi</h3>
+                    <p>Sabtu, 20 Mei 2026</p>
+                    <p>11.00 - Selesai</p>
+                    <p>Lokasi: Gedung [Nama Gedung]</p>
+                </div>
+            </div>
+            <br><br>
+            <a href="https://maps.google.com" target="_blank" class="btn">
+                <i class="fas fa-map-marker-alt"></i> Lihat Google Maps
+            </a>
+        </section>
+
+        <section id="gift">
+            <h2>Wedding Gift</h2>
+            <p style="margin-bottom: 20px;">Doa restu Anda merupakan hadiah terindah bagi kami. Namun jika ingin memberikan tanda kasih, dapat melalui:</p>
+            <div class="gift-box">
+                <p><strong>Bank BCA</strong></p>
+                <p>Nomor Rekening: 12345678</p>
+                <p>A/N: [Nama Anda]</p>
+                <button class="btn" style="padding: 5px 15px; margin-top: 10px;" onclick="copyRekening()">Salin Rekening</button>
+            </div>
+
+            <div style="margin-top: 60px;">
+                <h2>Konfirmasi Kehadiran</h2>
+                <form id="rsvp-form" style="max-width: 500px; margin: 0 auto; text-align: left;">
+                    <label>Nama Anda</label>
+                    <input type="text" placeholder="Masukkan nama..." required>
+                    <label>Kehadiran</label>
+                    <select style="width: 100%; padding: 10px; margin: 10px 0;">
+                        <option>Hadir</option>
+                        <option>Tidak Hadir</option>
+                        <option>Masih Ragu</option>
+                    </select>
+                    <label>Pesan Singkat</label>
+                    <textarea rows="4" placeholder="Berikan ucapan untuk kami..."></textarea>
+                    <button type="button" class="btn" style="width: 100%;" onclick="alert('Terima kasih atas konfirmasinya!')">Kirim RSVP</button>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <p>Terima Kasih</p>
+            <h2 style="color: white; font-size: 2rem;">[Pria] & [Wanita]</h2>
+            <p style="font-size: 0.8rem; margin-top: 20px;">Dibuat dengan ❤️ Bimatech</p>
+        </footer>
+
+    </main>
+
+    <script>
+        function openInvitation() {
+            // Animasi tutup cover
+            document.getElementById('cover').classList.add('opened');
+            
+            // Mengizinkan scroll kembali
+            document.body.style.overflow = 'auto';
+
+            // Memulai animasi section saat scroll
+            initScrollAnimation();
+        }
+
+        // Fungsi animasi scroll (Reveal on scroll)
+        function initScrollAnimation() {
+            const sections = document.querySelectorAll('section');
+            
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        // Cegah scroll saat cover masih ada
+        document.body.style.overflow = 'hidden';
+
+        function copyRekening() {
+            navigator.clipboard.writeText('12345678');
+            alert('Nomor rekening berhasil disalin!');
+        }
+    </script>
+</body>
+</html>
